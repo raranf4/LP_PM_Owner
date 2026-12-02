@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Maximizer Owner | JobConnect</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101d38;
+    --blue: #2864e8;
+    --light: #f4f7fc;
+    --muted: #68758b;
+    --border: #e6ebf3;
+    --white: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 14px;
+    color: #58657a;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.nav-button {
+    background: var(--navy);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* HERO */
+.hero {
+    background: var(--navy);
+    color: white;
+    padding: 90px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    background: #2864e8;
+    filter: blur(150px);
+    opacity: .35;
+    right: -100px;
+    top: -150px;
+}
+
+.hero-content {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #9bbaff;
+    background: rgba(255,255,255,.09);
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    max-width: 600px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #78a2ff;
+}
+
+.hero p {
+    color: #c1ccdf;
+    max-width: 510px;
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+.primary-button {
+    display: inline-block;
+    background: #3976f6;
+    color: white;
+    padding: 14px 23px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.primary-button:hover {
+    background: #1f5bd7;
+    transform: translateY(-2px);
+}
+
+.hero-note {
+    color: #aab7cc;
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+.hero-card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    padding: 28px;
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+}
+
+.hero-card small {
+    color: #aebbd0;
+    font-size: 12px;
+}
+
+.hero-card h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 28px;
+    margin: 8px 0 20px;
+}
+
+.preview-job {
+    background: white;
+    color: var(--navy);
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 13px;
+}
+
+.preview-job strong {
+    display: block;
+    font-size: 14px;
+}
+
+.preview-job span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.preview-tag {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2160df;
+    background: #edf3ff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* SECTION */
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-heading span {
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 34px;
+    letter-spacing: -1px;
+    line-height: 1.25;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* BENEFITS */
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.benefit {
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: .2s;
+}
+
+.benefit:hover {
+    border-color: #a9c2ff;
+    transform: translateY(-4px);
+}
+
+.benefit-number {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.benefit h3 {
+    font-size: 17px;
+    margin: 15px 0 9px;
+}
+
+.benefit p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PACKAGE */
+.packages-section {
+    background: var(--light);
+}
+
+.package-wrapper {
+    max-width: 760px;
+    margin: auto;
+}
+
+.package {
+    background: white;
+    border: 2px solid var(--blue);
+    border-radius: 15px;
+    padding: 32px;
+    box-shadow: 0 15px 40px rgba(40,100,232,.10);
+}
+
+.package-label {
+    display: inline-block;
+    color: var(--blue);
+    background: #edf3ff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.package h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    margin: 15px 0 7px;
+}
+
+.package-description {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.price {
+    font-family: 'Manrope', sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 22px 0 5px;
+    letter-spacing: -1px;
+}
+
+.price-note {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.package-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+}
+
+.package h4 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.package ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.package li {
+    font-size: 13px;
+    color: #526078;
+}
+
+.package li::before {
+    content: "✓";
+    color: var(--blue);
+    font-weight: 800;
+    margin-right: 9px;
+}
+
+.package-button {
+    width: 100%;
+    border: 1px solid var(--blue);
+    background: var(--blue);
+    color: white;
+    padding: 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.package-button:hover {
+    background: #1f5bd7;
+}
+
+/* PROCESS */
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.process-item {
+    border-top: 2px solid var(--border);
+    padding-top: 20px;
+}
+
+.process-item span {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.process-item h3 {
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.process-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ORDER */
+.order-section {
+    background: var(--light);
+}
+
+.order-wrapper {
+    max-width: 720px;
+    margin: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 38px;
+}
+
+.order-wrapper h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.order-wrapper > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 27px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 14px;
+    background: var(--navy);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: var(--blue);
+}
+
+.notice {
+    display: none;
+    margin-top: 15px;
+    padding: 15px;
+    background: #edf5ff;
+    color: #2456a5;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.notice.show {
+    display: block;
+}
+
+/* FOOTER */
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer p {
+    color: #aab7cc;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-card {
+        max-width: 500px;
+    }
+
+    .benefit-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .benefit-grid,
+    .process-grid,
+    .form-grid,
+    .package ul {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    .order-wrapper {
+        padding: 24px;
+    }
+
+    .package {
+        padding: 24px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="#" class="logo">Job<span>Connect.</span></a>
+
+        <nav class="nav-links">
+            <a href="#manfaat">Manfaat</a>
+            <a href="#paket">Paket</a>
+            <a href="#cara-kerja">Cara Kerja</a>
+        </nav>
+
+        <a href="#pesan" class="nav-button">Pesan Layanan</a>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-content">
+
+        <div>
+            <span class="eyebrow">JOBCONNECT BUSINESS SOLUTION</span>
+
+            <h1>
+                Buat Lowongan Anda Lebih <span>Mudah Ditemukan.</span>
+            </h1>
+
+            <p>
+                Tingkatkan visibilitas lowongan dan profil perusahaan melalui
+                Paket Prioritas Tampil JobConnect. Dapatkan posisi unggulan
+                untuk lowongan serta sorotan khusus bagi profil perusahaan.
+            </p>
+
+            <a href="#paket" class="primary-button">
+                Lihat Paket Promosi
+            </a>
+
+            <div class="hero-note">
+                Layanan promosi tambahan untuk perusahaan dan UMKM.
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <small>CONTOH TAMPILAN LOWONGAN</small>
+            <h2>Lebih menonjol di JobConnect.</h2>
+
+            <div class="preview-job">
+                <strong>Web Developer</strong>
+                <span>PT Digital Indonesia · Bandung</span>
+                <div class="preview-tag">FEATURED JOB</div>
+            </div>
+
+            <div class="preview-job">
+                <strong>Graphic Designer</strong>
+                <span>Creative Studio · Jakarta</span>
+                <div class="preview-tag">CONTOH TAMPILAN</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="manfaat">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>Keunggulan Layanan</span>
+            <h2>Promosikan Lowongan dengan Lebih Strategis</h2>
+            <p>
+                Manfaatkan fitur promosi tambahan untuk meningkatkan
+                visibilitas lowongan dan profil perusahaan di JobConnect.
+            </p>
+        </div>
+
+        <div class="benefit-grid">
+
+            <div class="benefit">
+                <span class="benefit-number">01 / VISIBILITY</span>
+                <h3>Prioritas Tampilan</h3>
+                <p>
+                    Lowongan mendapatkan posisi unggulan pada halaman utama
+                    dan hasil pencarian selama periode promosi.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-number">02 / BRANDING</span>
+                <h3>Sorotan Perusahaan</h3>
+                <p>
+                    Profil perusahaan mendapatkan penempatan khusus
+                    pada bagian sorotan halaman utama JobConnect.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-number">03 / PROMOTION</span>
+                <h3>Penanda Khusus</h3>
+                <p>
+                    Lowongan mendapatkan penanda Featured Job agar
+                    lebih mudah dikenali oleh pengunjung website.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PACKAGE -->
+<section class="packages-section" id="paket">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>Profit Maximizer</span>
+            <h2>Paket Prioritas Tampil</h2>
+            <p>
+                Satu paket layanan tambahan untuk meningkatkan eksposur
+                lowongan dan memperkenalkan profil perusahaan.
+            </p>
+        </div>
+
+        <div class="package-wrapper">
+
+            <article class="package">
+
+                <span class="package-label">
+                    Featured Job & Company Spotlight
+                </span>
+
+                <h3>Prioritas Tampil & Sorotan Perusahaan</h3>
+
+                <p class="package-description">
+                    Layanan promosi tambahan bagi perusahaan yang ingin
+                    membuat lowongan lebih menonjol sekaligus meningkatkan
+                    visibilitas profil perusahaan di JobConnect.
+                </p>
+
+                <div class="price">Mulai Rp50.000</div>
+
+                <p class="price-note">
+                    Harga awal paket. Biaya akhir mengikuti ketentuan layanan yang berlaku.
+                </p>
+
+                <hr class="package-divider">
+
+                <h4>Fasilitas yang Didapatkan:</h4>
+
+                <ul>
+                    <li>Featured Job selama 14 hari</li>
+                    <li>Posisi unggulan pada halaman utama</li>
+                    <li>Prioritas pada hasil pencarian</li>
+                    <li>Penanda khusus Featured Job</li>
+                    <li>Sorotan profil perusahaan</li>
+                    <li>Promosi profil pada halaman utama</li>
+                </ul>
+
+                <button
+                    type="button"
+                    class="package-button"
+                    onclick="selectPackage()">
+                    Pilih Paket Ini
+                </button>
+
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section id="cara-kerja">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>Proses Pemesanan</span>
+            <h2>Empat Langkah untuk Memulai</h2>
+            <p>
+                Ikuti proses pengajuan layanan promosi tambahan
+                melalui JobConnect.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-item">
+                <span>STEP 01</span>
+                <h3>Pilih Paket</h3>
+                <p>
+                    Pilih Paket Prioritas Tampil sesuai kebutuhan
+                    promosi perusahaan.
+                </p>
+            </div>
+
+            <div class="process-item">
+                <span>STEP 02</span>
+                <h3>Kirim Permintaan</h3>
+                <p>
+                    Lengkapi formulir dengan informasi perusahaan
+                    dan lowongan yang akan dipromosikan.
+                </p>
+            </div>
+
+            <div class="process-item">
+                <span>STEP 03</span>
+                <h3>Konfirmasi</h3>
+                <p>
+                    Admin memeriksa pengajuan dan menginformasikan
+                    detail biaya serta proses pembayaran.
+                </p>
+            </div>
+
+            <div class="process-item">
+                <span>STEP 04</span>
+                <h3>Aktivasi Promosi</h3>
+                <p>
+                    Setelah pembayaran diverifikasi, layanan promosi
+                    diaktifkan sesuai ketentuan paket.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="order-section" id="pesan">
+    <div class="container">
+
+        <div class="order-wrapper">
+            <h2>Ajukan Paket Promosi</h2>
+
+            <p>
+                Lengkapi informasi berikut untuk mengajukan
+                Paket Prioritas Tampil JobConnect.
+            </p>
+
+            <form id="orderForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="company">Nama Perusahaan</label>
+                        <input
+                            type="text"
+                            id="company"
+                            placeholder="Nama perusahaan"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="person">Nama Penanggung Jawab</label>
+                        <input
+                            type="text"
+                            id="person"
+                            placeholder="Nama lengkap"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Perusahaan</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="email@perusahaan.com"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Nomor WhatsApp</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="08xxxxxxxxxx"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sector">Bidang Perusahaan</label>
+                        <select id="sector" required>
+                            <option value="">Pilih bidang usaha</option>
+                            <option>Teknologi dan Informasi</option>
+                            <option>Pendidikan</option>
+                            <option>Perdagangan</option>
+                            <option>Manufaktur</option>
+                            <option>Kesehatan</option>
+                            <option>Jasa</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scale">Skala Perusahaan</label>
+                        <select id="scale" required>
+                            <option value="">Pilih skala perusahaan</option>
+                            <option>UMKM</option>
+                            <option>Startup</option>
+                            <option>Perusahaan Menengah</option>
+                            <option>Perusahaan Besar</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="jobTitle">Posisi Lowongan</label>
+                        <input
+                            type="text"
+                            id="jobTitle"
+                            placeholder="Contoh: Junior Web Developer"
+                            required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="package">Paket yang Dipilih</label>
+                        <select id="package" required>
+                            <option value="">Pilih paket promosi</option>
+                            <option value="Paket Prioritas Tampil (Featured Job) & Sorotan Perusahaan">
+                                Paket Prioritas Tampil (Featured Job) & Sorotan Perusahaan
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="notes">Catatan Tambahan</label>
+                        <textarea
+                            id="notes"
+                            placeholder="Tuliskan kebutuhan atau informasi tambahan (opsional)"></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Kirim Pengajuan
+                </button>
+
+                <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container footer-content">
+        <a href="#" class="logo">Job<span>Connect.</span></a>
+        <p>© 2026 JobConnect. Platform Informasi dan Pencarian Lowongan Kerja.</p>
+    </div>
+</footer>
+
+<script>
+function selectPackage() {
+    const packageSelect = document.getElementById("package");
+
+    packageSelect.value =
+        "Paket Prioritas Tampil (Featured Job) & Sorotan Perusahaan";
+
+    document.getElementById("pesan").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, function(character) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+    });
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!this.reportValidity()) {
+        return;
+    }
+
+    const company = document.getElementById("company").value.trim();
+    const person = document.getElementById("person").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const sector = document.getElementById("sector").value;
+    const scale = document.getElementById("scale").value;
+    const jobTitle = document.getElementById("jobTitle").value.trim();
+    const selectedPackage = document.getElementById("package").value;
+
+    const notice = document.getElementById("notice");
+
+    notice.innerHTML = `
+        <strong>Pengajuan berhasil divalidasi!</strong>
+        Terima kasih, ${escapeHTML(person)} dari ${escapeHTML(company)}.
+        <br><br>
+        <b>Ringkasan pengajuan:</b><br>
+        Nama perusahaan: ${escapeHTML(company)}<br>
+        Bidang perusahaan: ${escapeHTML(sector)}<br>
+        Skala perusahaan: ${escapeHTML(scale)}<br>
+        Posisi lowongan: ${escapeHTML(jobTitle)}<br>
+        Paket: ${escapeHTML(selectedPackage)}<br>
+        Email: ${escapeHTML(email)}<br>
+        WhatsApp: ${escapeHTML(phone)}
+        <br><br>
+        Pengajuan ini baru divalidasi pada halaman demo.
+        Data belum dikirim ke admin atau disimpan ke database.
+        Hubungkan formulir dengan backend Laravel agar pengajuan
+        dapat diproses secara nyata.
+    `;
+
+    notice.classList.add("show");
+
+    notice.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+});
+</script>
+
+</body>
+</html>
